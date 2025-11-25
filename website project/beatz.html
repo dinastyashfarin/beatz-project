@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BEATZ</title>
+  <link rel="icon" type="image/png" href="beatz logo.png">
+
+  <style>
+    /* buat ngereset */
+    * { margin: 0; padding: 0; box-sizing: border-box; } 
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+    
+    /* ini copy buat base web nya tapi ntar heightnya pas in sendiri */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(141deg, #2d2f55 0%, #23264d 51%, #39325e 75%);
+      height: 3070px; 
+      color: #ffffff; 
+      line-height: 1.4;  
+    }
+
+    /* bagian navbar */
+    header {
+      background: linear-gradient(90deg,#5c6cf3,#4a4fdc); 
+      padding: 14px 28px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      position: sticky; 
+      top: 0;
+      z-index: 100; 
+    }
+
+    header img {
+      height: 42px; 
+      width: auto; 
+      display: block; 
+    }
+
+    nav { display: flex; gap: 18px; align-items: center; }
+    nav a {
+     color: #ffffff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+      opacity: 0.95;
+      padding: 6px 10px;
+    }
+    nav a:hover { color: #9e99b3; } 
+    /* ini juga copy aja dari bagian navbar sampe sini jangan ada yang diubah*/
+
+    /* ukuran carousel*/
+    .carousel {
+      width: 100%; 
+      height: 670px; 
+      max-height: 60vh; 
+      position: relative; 
+      overflow: hidden; 
+      background: #1a1333; 
+    }
+
+    /* ini biar masing masing slide di atasnya slide sebelomnya biar smooth */
+    .slide {
+      position: absolute; 
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0; 
+      transition: opacity 1s ease; 
+      background-size: cover; 
+      background-position: center; 
+    }
+
+    /* ini kata tutornya buat slide yang aktif cuma 1 aja biar ga overlap */
+    .slide.active {
+      opacity: 1;
+      z-index: 2; 
+    }
+
+    /* container biar rapih terus ga menceng*/
+    .container {
+      max-width: 1180px;
+      margin: 0 auto; 
+      padding: 36px 20px; 
+    }
+
+    /* animasi tombol genre */
+   .genres {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 10px;
+      opacity: 0; /* fade in nya */
+      transform: translateY(20px); /* muncul ke atas */
+      transition: opacity 0.8s ease, transform 0.8s ease; 
+    }
+    .genres.show { opacity: 1; transform: translateY(0); }
+
+    /* ukuran tombol genre */
+    .genre-link { 
+      display:block; 
+      width: 180px; 
+      height: 180px; 
+      overflow: hidden; 
+      border-radius: 8px; 
+      cursor: pointer; /* biar bisa diklik */
+    }
+
+    .genre-link img {
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      display:block;
+      transition: transform 0.28s ease, filter 0.28s ease;
+    }
+    .genre-link img:hover { transform: scale(1.06); filter: saturate(1.05); } 
+
+    /* ini buat tulisan yang gede, copy juga buat nulis yang penting penting */
+    h1 {
+     margin-top: 100px;
+     margin-right: 20px;
+     margin-bottom: 10px;
+     margin-left: 25px;
+     font-size: 40;
+     }
+
+    /* list top genre */
+    .top-genres {
+      margin-top: 28px;
+      background: linear-gradient(180deg,#3c4277,#2f335b);
+      border-radius: 10px;
+      padding: 18px;
+      color: #fff;
+    }
+    .top-genres h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .top-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* sebelom muncul */
+    .top-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.03);
+      padding: 10px;
+      border-radius: 8px;
+      transition: transform 0.18s ease, background 0.18s ease;
+      opacity: 0; 
+      transform: translateY(12px); 
+    }
+    
+    /* pas dah muncul */
+    .top-item.show {
+      opacity: 1; 
+      transform: translateY(0); 
+      transition: opacity 0.6s ease, transform 0.6s ease; 
+    }
+
+    .top-item:hover {
+      transform: translateY(-4px) scale(1.01); 
+    }
+
+    /* gambar artist di top list */
+    .top-item img {
+      width: 64px;
+      height: 64px;
+      display: block;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    /* 1, 2, 3 top list */
+    .position {
+      font-weight: 800;
+      width: 38px; 
+      text-align: center;
+      color: #eaeaf2;
+    }
+
+    /* footer */
+    footer {
+      margin-top: 36px;
+      padding: 16px;
+      background: #181a33;
+      color: #cfcff3;
+      text-align: center;
+      font-size: 13px;
+    }
+    footer a { color: #9aa0ff; text-decoration: none; margin-left: 8px; }
+    
+    /* animasi gambar 2 orang */
+    @keyframes appear {
+      from {
+       opacity: 0;
+       scale: 0.5;
+      }
+      to {
+       opacity: 1;
+       scale: 1;
+      }
+    }
+
+    /* biar bagian about ga kemana mana */
+     .container2 {
+     display: flex;
+     align-items: flex-start;
+     gap: 40px;
+     margin-top: 50px;
+     margin-left: 80px;
+    }
+
+    /* bagian foto 2 orang JANGAN DELETE BAGIAN PUTIH itu buat animasinya */
+     .image {
+     width: 600px;
+     height: 600px;
+     background-size: cover;
+     background-position: right;
+     border-radius: 4px;
+     margin-bottom: 100px;
+     margin-left : 0px;
+     float: right;
+     animation: appear linear;
+     animation-timeline: view();
+     animation-range: entry 0;
+    }
+
+     #about {
+     text-align: left;
+     flex: 1;
+    }
+    #about h1,
+    #about p {
+     margin-left: 0;
+    }
+    
+    /* buat yg lokal */
+    .full-banner img {
+     width: 100%;
+     height: auto;
+    }
+
+    /* buat text yang mau dianimasiin, copy buat bagianmu */
+    .reveal {
+     opacity: 0;
+     transform: translateY(20px);
+     transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.show {
+     opacity: 1;
+     transform: translateY(0);
+    }
+    /* sampe sini */
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="printilan/beatz logo tulisan.png"> 
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#update">Updates</a>
+    </nav>
+  </header>
+
+  <div class="carousel" aria-roledescription="carousel" id="home">
+    <div class="slide active" id="slide1" style="background-image: url('printilan/a.png');" aria-hidden="false"></div>
+    <div class="slide" id="slide2" style="background-image: url('printilan/b.png');" aria-hidden="true"></div>
+    <div class="slide" id="slide3" style="background-image: url('printilan/c.png');" aria-hidden="true"></div> <!-- aria ini nanti nyambung ke js -->
+
+    <!-- kanan kiri konek ke JS -->
+    <div class="carousel-controls">
+      <button id="prevBtn" aria-label="previous slide">‹</button>
+      <button id="nextBtn" aria-label="next slide">›</button>
+    </div>
+  </div>
+
+  <!-- isi webpage -->
+  <main class="container">
+   
+      <h2 class="reveal" style="text-align: center;">Click On Your Preferred Genre</h2>
+      <div class="genres reveal">
+        <a class="genre-link" href="pop.html" >
+          <img src="printilan/pop bintang.png">
+        </a>
+
+        <a class="genre-link" href="hiphop.html"> 
+          <img src="printilan/hip hop tajem.png">
+        </a>
+
+        <a class="genre-link" href="rock.html">
+          <img src="printilan/rock tajem.png">
+        </a>
+
+        <a class="genre-link" href="local.html">
+          <img src="printilan/lokal segilima.png">
+        </a>
+
+        <a class="genre-link" href="classic.html">
+          <img src="printilan/klasik wegal wegol.png">
+        </a>
+
+        <a class="genre-link" href="electronic.html">
+          <img src="printilan/elektronik tajem.png">
+        </a>
+      </div>
+
+      <!-- list top 5 -->
+      <h1 class="reveal">Top 5 Most Played Genre</h1>
+    <section class="top-genres reveal">
+      <div class="top-list">
+        <div class="top-item">
+          <div class="position">1</div>
+          <img src="printilan/wandi.png"/>
+          <div>
+            <div style="font-weight:800;">POP</div>
+            <div style="color:#d6d6f3; font-size:13px;">Most streamed this week</div>
+          </div>
+        </div>
+
+        <div class="top-item">
+          <div class="position">2</div>
+          <img src="printilan/acedece.png"/>
+          <div>
+            <div style="font-weight:800;">ROCK</div>
+            <div style="color:#d6d6f3; font-size:13px;">Rising fast</div>
+          </div>
+        </div>
+
+        <div class="top-item">
+          <div class="position">3</div>
+          <img src="printilan/fortnite.png"/>
+          <div>
+            <div style="font-weight:800;">ELECTRONIC</div>
+            <div style="color:#d6d6f3; font-size:13px;">Top picks</div>
+          </div>
+        </div>
+
+        <div class="top-item">
+          <div class="position">4</div>
+          <img src="printilan/tupac.png"/>
+          <div>
+            <div style="font-weight:800;">HIP-HOP</div>
+            <div style="color:#d6d6f3; font-size:13px;">New Albums</div>
+          </div>
+        </div>
+
+        <div class="top-item">
+          <div class="position">5</div>
+          <img src="printilan/fossil.png"/>
+          <div>
+            <div style="font-weight:800;">CLASSIC</div>
+            <div style="color:#d6d6f3; font-size:13px;">Timeless hits</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- bagian about jangan ubah ubah plis ribet ntar-->
+    <div class="container2">
+      <div id="about">
+       <h1 class="reveal h1">What you can <strong>EXPECT</strong> <br>from <strong>BEATZ</strong></h1>
+       <p class="reveal" style="margin-top:8px; ">At <strong>BEATZ</strong>, we make finding the right music effortless. Just pick a genre, and we instantly create a playlist that fits your mood. Whether you're into pop, rock, jazz, or even locally made indonesian music, our system curates tracks that match your taste in seconds.</p>
+       <img src="printilan/setset.png" alt="elemen" style="width:500px;height:200px;" class="reveal">
+      </div>
+      <div class="view"> <!-- viewnya buat animasi-->
+       <div class="image" style="background-image: url('printilan/bulet.png');"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- jangan masukin ke main, ntar gabisa mojok kanan kiri btw ini bagian artist indo -->
+  <div class="full-banner" id="update">
+   <img src="printilan/update.png" alt="elemen">
+  </div>
+
+  <!-- footer, ini juga copy aja. kalo mau masukin kontak mu -->
+  <footer>
+    <div>©2025 BEATZ - All right reserved. <br>This website is designed to provide helpful information and resources for our visitors. By continuing to browse, you agree to our Terms of Service and Privacy Policy. For questions or support, contact us.
+    </div>
+    <div style="margin-top:8px;">
+      <a href="#">Privacy</a> &nbsp;&nbsp;| <a href="#">Contact</a>
+    </div>
+  </footer> 
+
+  <!-- ini kebanyakan make tutorial kalo mau nanya aja ntar tak kirim linknya -->
+  <script src="jawaaadlhkunci.js"></script>
+</body>
+</html>

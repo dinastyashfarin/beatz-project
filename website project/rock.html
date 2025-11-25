@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BEATZ</title>
+  <link rel="icon" type="image/png" href="beatz logo.png">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(141deg, #2d2f55 10%, #23264d 71%, #a9134c 75%,#f7465a 85%);
+      min-height: 100vh;
+      color: #ffffff;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #5c6cf3, #4a4fdc);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    nav { display: flex; gap: 20px; align-items: center; }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+      opacity: 0.95;
+      padding: 6px 10px;
+    }
+    nav a:hover { color: #9e99b3; }
+
+    main {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 30px;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .container img.gambar {
+      width: 420px;
+      height: auto;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .isi {
+      flex: 1;
+      min-width: 320px;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .isi h2 {
+      font-size: 40px;
+      margin-bottom: 14px;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideInUp 0.8s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .isi p {
+      color: #dcdcef;
+      margin-bottom: 24px;
+      font-size: 19px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideInUp 0.8s ease forwards;
+      animation-delay: 0.7s;
+    }
+
+      .isi a img {
+     margin-left: 150px;
+     width: 260px; 
+     height: 110px;
+     transition: transform 0.3s ease;
+     opacity: 0;
+     animation: fadeIn 1s ease forwards;
+     animation-delay: 1s;
+    }
+
+    .isi a img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 120px;
+      padding: 20px;
+      background: #181a33;
+      color: #cfcff3;
+      text-align: center;
+      font-size: 13px;
+    }
+    footer a {
+      color: #9aa0ff;
+      text-decoration: none;
+      margin-left: 8px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInScale {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="beatz logo tulisan.png">
+    <nav>
+      <a href="beatz.html#home">Home</a>
+      <a href="beatz.html#about">About</a>
+      <a href="beatz.html#update">Updates</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <img src="printilan/rock2.png" class="gambar">
+      <div class="isi" style="margin-left: 50px;">
+        <h2><strong>ROCK</strong></h2>
+        <p>A broad genre of popular music characterized by a strong beat and often centered on the electric guitar, bass guitar, and drums. It originated in the United States as "rock and roll" in the 1940s and 1950s, drawing from blues, country, and rhythm and blues, and later developed into numerous subgenres such as hard rock, punk, and alternative rock. </p>
+        <a href="https://open.spotify.com/playlist/1nNaCCh7bLxdSPUTtkjp8R?si=6wGsri7sS4CxbNjlNd7O8A">
+          <img src="printilan/klik sini.png" style="margin-left: 150px; width: 260px; height: 110px;">
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>©2025 BEATZ - All rights reserved. <br>This website is designed to provide helpful information and resources for our visitors. By continuing to browse, you agree to our Terms of Service and Privacy Policy.</div>
+    <div style="margin-top: 8px;">
+      <a href="kosong">Privacy</a>
+      <a href="kosong">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
